@@ -32,37 +32,41 @@ class AandiDialog extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
-    return div(classes: 'aandi-scrim aandi-root', events: {'mousedown': (_) => onClose()}, [
-      div(
-        classes: 'aandi-dialog',
-        attributes: {
-          'role': 'dialog',
-          'aria-modal': 'true',
-          'aria-label': title,
-          if (width != null) 'style': 'width:min(${width}px, 100%)',
-        },
-        events: {'mousedown': (e) => e.stopPropagation()},
-        [
-          AandiIconButton(
-            icon: 'x',
-            label: '닫기',
-            size: AandiIconButtonSize.sm,
-            extraClasses: 'aandi-dialog__close',
-            onClick: onClose,
-          ),
-          div(classes: 'aandi-dialog__header', [
-            if (icon != null)
-              div(classes: cls(['aandi-dialog__icon', danger ? 'aandi-dialog__icon--danger' : null]), [
-                span(classes: 'aandi-i aandi-i--$icon', attributes: {'aria-hidden': 'true'}, []),
-              ]),
-            h2(classes: 'aandi-dialog__title', [Component.text(title)]),
-            if (description != null) p(classes: 'aandi-dialog__desc', [Component.text(description!)]),
-          ]),
-          if (children.isNotEmpty) div(classes: 'aandi-dialog__body', children),
-          if (footer.isNotEmpty) div(classes: 'aandi-dialog__footer', footer),
-        ],
-      ),
-    ]);
+    return div(
+      classes: 'aandi-scrim aandi-root',
+      events: {'mousedown': (_) => onClose()},
+      [
+        div(
+          classes: 'aandi-dialog',
+          attributes: {
+            'role': 'dialog',
+            'aria-modal': 'true',
+            'aria-label': title,
+            if (width != null) 'style': 'width:min(${width}px, 100%)',
+          },
+          events: {'mousedown': (e) => e.stopPropagation()},
+          [
+            AandiIconButton(
+              icon: 'x',
+              label: '닫기',
+              size: AandiIconButtonSize.sm,
+              extraClasses: 'aandi-dialog__close',
+              onClick: onClose,
+            ),
+            div(classes: 'aandi-dialog__header', [
+              if (icon != null)
+                div(classes: cls(['aandi-dialog__icon', danger ? 'aandi-dialog__icon--danger' : null]), [
+                  span(classes: 'aandi-i aandi-i--$icon', attributes: {'aria-hidden': 'true'}, []),
+                ]),
+              h2(classes: 'aandi-dialog__title', [Component.text(title)]),
+              if (description != null) p(classes: 'aandi-dialog__desc', [Component.text(description!)]),
+            ]),
+            if (children.isNotEmpty) div(classes: 'aandi-dialog__body', children),
+            if (footer.isNotEmpty) div(classes: 'aandi-dialog__footer', footer),
+          ],
+        ),
+      ],
+    );
   }
 }
 

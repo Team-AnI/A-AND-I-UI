@@ -23,7 +23,10 @@ class AandiTag extends StatelessComponent {
   Component build(BuildContext context) {
     return span(classes: cls(['aandi-tag', _tone('aandi-tag', tone)]), [
       if (dot)
-        span(classes: cls(['aandi-dot', 'aandi-dot--pulse', tone == AandiTone.warning ? 'aandi-dot--warning' : null]), [])
+        span(
+          classes: cls(['aandi-dot', 'aandi-dot--pulse', tone == AandiTone.warning ? 'aandi-dot--warning' : null]),
+          [],
+        )
       else if (icon != null)
         AandiIcon(icon!),
       Component.text(label),
@@ -33,7 +36,13 @@ class AandiTag extends StatelessComponent {
 
 /// An inline message that stays until its cause is fixed.
 class AandiAlert extends StatelessComponent {
-  const AandiAlert({required this.message, this.title, this.tone = AandiTone.brand, this.actions = const [], super.key});
+  const AandiAlert({
+    required this.message,
+    this.title,
+    this.tone = AandiTone.brand,
+    this.actions = const [],
+    super.key,
+  });
 
   final String message;
   final String? title;
@@ -65,7 +74,13 @@ class AandiAlert extends StatelessComponent {
 
 /// What an empty list or panel shows.
 class AandiEmptyState extends StatelessComponent {
-  const AandiEmptyState({required this.title, this.icon = 'folder-open', this.description, this.actions = const [], super.key});
+  const AandiEmptyState({
+    required this.title,
+    this.icon = 'folder-open',
+    this.description,
+    this.actions = const [],
+    super.key,
+  });
 
   final String title;
   final String icon;
@@ -88,8 +103,11 @@ class AandiSpinner extends StatelessComponent {
   final bool large;
 
   @override
-  Component build(BuildContext context) =>
-      span(classes: cls(['aandi-spinner', large ? 'aandi-spinner--lg aandi-spinner--brand' : null]), attributes: {'role': 'status', 'aria-label': '불러오는 중'}, []);
+  Component build(BuildContext context) => span(
+    classes: cls(['aandi-spinner', large ? 'aandi-spinner--lg aandi-spinner--brand' : null]),
+    attributes: {'role': 'status', 'aria-label': '불러오는 중'},
+    [],
+  );
 }
 
 /// A keyboard key cap.

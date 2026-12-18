@@ -9,22 +9,22 @@ enum AandiButtonVariant { primary, ink, secondary, outline, ghost, danger, dange
 enum AandiButtonSize { xs, sm, md, lg }
 
 String _variantClass(AandiButtonVariant v) => switch (v) {
-      AandiButtonVariant.primary => 'aandi-btn--primary',
-      AandiButtonVariant.ink => 'aandi-btn--ink',
-      AandiButtonVariant.secondary => '',
-      AandiButtonVariant.outline => 'aandi-btn--outline',
-      AandiButtonVariant.ghost => 'aandi-btn--ghost',
-      AandiButtonVariant.danger => 'aandi-btn--danger',
-      AandiButtonVariant.dangerSoft => 'aandi-btn--danger-soft',
-      AandiButtonVariant.link => 'aandi-btn--link',
-    };
+  AandiButtonVariant.primary => 'aandi-btn--primary',
+  AandiButtonVariant.ink => 'aandi-btn--ink',
+  AandiButtonVariant.secondary => '',
+  AandiButtonVariant.outline => 'aandi-btn--outline',
+  AandiButtonVariant.ghost => 'aandi-btn--ghost',
+  AandiButtonVariant.danger => 'aandi-btn--danger',
+  AandiButtonVariant.dangerSoft => 'aandi-btn--danger-soft',
+  AandiButtonVariant.link => 'aandi-btn--link',
+};
 
 String _sizeClass(AandiButtonSize s) => switch (s) {
-      AandiButtonSize.xs => 'aandi-btn--xs',
-      AandiButtonSize.sm => 'aandi-btn--sm',
-      AandiButtonSize.md => '',
-      AandiButtonSize.lg => 'aandi-btn--lg',
-    };
+  AandiButtonSize.xs => 'aandi-btn--xs',
+  AandiButtonSize.sm => 'aandi-btn--sm',
+  AandiButtonSize.md => '',
+  AandiButtonSize.lg => 'aandi-btn--lg',
+};
 
 /// A labelled action. One [AandiButtonVariant.primary] per screen.
 ///
@@ -70,11 +70,7 @@ class AandiButton extends StatelessComponent {
         pill ? 'aandi-btn--pill' : null,
       ]),
       disabled: disabled,
-      attributes: {
-        'type': 'button',
-        if (busy) 'aria-busy': 'true',
-        ...?attributes,
-      },
+      attributes: {'type': 'button', if (busy) 'aria-busy': 'true', ...?attributes},
       onClick: disabled || busy ? null : onClick,
       [
         if (icon != null) AandiIcon(icon!),

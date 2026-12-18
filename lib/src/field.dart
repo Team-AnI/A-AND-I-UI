@@ -7,10 +7,10 @@ import 'util.dart';
 enum AandiFieldSize { sm, md, lg }
 
 String? _controlSize(AandiFieldSize s) => switch (s) {
-      AandiFieldSize.sm => 'aandi-control--sm',
-      AandiFieldSize.md => null,
-      AandiFieldSize.lg => 'aandi-control--lg',
-    };
+  AandiFieldSize.sm => 'aandi-control--sm',
+  AandiFieldSize.md => null,
+  AandiFieldSize.lg => 'aandi-control--lg',
+};
 
 /// A single-line text input in the A&I frame (border, focus halo, error).
 ///
@@ -67,9 +67,7 @@ class AandiInput extends StatelessComponent {
             if (disabled) 'disabled': '',
           },
           onInput: onInput,
-          events: {
-            if (onKeyDown != null) 'keydown': (e) => onKeyDown!(e),
-          },
+          events: {if (onKeyDown != null) 'keydown': (e) => onKeyDown!(e)},
         ),
         if (trailing != null) trailing!,
       ],
