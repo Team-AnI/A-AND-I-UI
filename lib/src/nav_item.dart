@@ -16,6 +16,8 @@ class AandiNavItem extends StatelessComponent {
     this.onToggle,
     this.leading,
     this.leadingText,
+    this.leadingComponent,
+    this.unread = false,
     this.trail,
     this.actions = const [],
     super.key,
@@ -30,6 +32,12 @@ class AandiNavItem extends StatelessComponent {
   final String? leading;
   final String? leadingText;
 
+  /// Any leading component (an avatar for a DM). Wins over [leading].
+  final Component? leadingComponent;
+
+  /// Bold label: something new inside (unread messages).
+  final bool unread;
+
   /// Small trailing text (child count) or icon names after the label.
   final Component? trail;
 
@@ -39,7 +47,7 @@ class AandiNavItem extends StatelessComponent {
   @override
   Component build(BuildContext context) {
     return div(
-      classes: 'aandi-nav-item',
+      classes: cls(['aandi-nav-item', unread ? 'aandi-nav-item--unread' : null]),
       attributes: {
         'role': 'treeitem',
         'tabindex': '0',
@@ -72,7 +80,9 @@ class AandiNavItem extends StatelessComponent {
           )
         else
           span(classes: 'aandi-nav-item__toggle aandi-nav-item__toggle--empty', []),
-        if (leadingText != null)
+        if (leadingComponent != null)
+          leadingComponent!
+        else if (leadingText != null)
           span(classes: 'aandi-nav-item__emoji', [Component.text(leadingText!)])
         else if (leading != null)
           AandiIcon(leading!),

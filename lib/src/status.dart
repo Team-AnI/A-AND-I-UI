@@ -122,3 +122,30 @@ class AandiKbd extends StatelessComponent {
     ]);
   }
 }
+
+/// A count in a pill (unread mentions). Hidden when [count] is 0.
+class AandiCountBadge extends StatelessComponent {
+  const AandiCountBadge(this.count, {this.tone = AandiTone.danger, super.key});
+
+  final int count;
+
+  /// danger (red, default), brand (blue) or neutral (gray).
+  final AandiTone tone;
+
+  @override
+  Component build(BuildContext context) {
+    if (count <= 0) return span([]);
+    return span(
+      classes: cls([
+        'aandi-badge',
+        'aandi-badge--inline',
+        switch (tone) {
+          AandiTone.brand => 'aandi-badge--brand',
+          AandiTone.neutral => 'aandi-badge--neutral',
+          _ => null,
+        },
+      ]),
+      [Component.text(count > 99 ? '99+' : '$count')],
+    );
+  }
+}

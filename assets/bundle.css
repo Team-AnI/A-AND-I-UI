@@ -242,6 +242,7 @@ body {
   box-shadow: 0 0 0 2px var(--bg);
 }
 .aandi-badge--neutral { background: var(--fill-muted); color: var(--ink-secondary); box-shadow: none; }
+.aandi-badge--inline { box-shadow: none; }
 .aandi-badge--brand { background: var(--primary); }
 .aandi-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--brand-blue); flex: none; }
 .aandi-dot--success { background: #10b981; }
@@ -868,6 +869,9 @@ body {
 .aandi-nav-item:hover { background: var(--fill-hover); color: var(--ink); }
 .aandi-nav-item[aria-current="page"] { background: var(--fill-active); color: var(--ink); font-weight: 600; }
 .aandi-nav-item[aria-current="page"] > .aandi-i { color: var(--ink); }
+.aandi-nav-item--unread { color: var(--ink); font-weight: 700; }
+.aandi-nav-item--unread > .aandi-i { color: var(--ink); }
+.aandi-nav-item > .aandi-avatar { margin: 0 1px; }
 .aandi-nav-item__toggle { display: grid; place-items: center; width: 20px; height: 20px; margin-right: -2px; padding: 0; border: 0; border-radius: 5px; background: none; color: var(--ink-tertiary); cursor: pointer; transition: transform var(--aandi-dur-2) var(--aandi-ease), background-color var(--aandi-dur-1) var(--aandi-ease); }
 .aandi-nav-item__toggle > .aandi-i { --_s: 16px; }
 .aandi-nav-item__toggle:hover { background: var(--fill-active); color: var(--ink); }
