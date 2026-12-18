@@ -1,0 +1,101 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+
+import 'icon.dart';
+import 'util.dart';
+
+/// A row in a sidebar tree. [leading] is an A&I icon name or, with
+/// [leadingText], an emoji. [expanded] null means "no children" (no toggle).
+class AandiNavItem extends StatelessComponent {
+  const AandiNavItem({
+    required this.label,
+    required this.onSelect,
+    this.depth = 0,
+    this.current = false,
+    this.expanded,
+    this.onToggle,
+    this.leading,
+    this.leadingText,
+    this.trail,
+    this.actions = const [],
+    super.key,
+  });
+
+  final String label;
+  final void Function() onSelect;
+  final int depth;
+  final bool current;
+  final bool? expanded;
+  final void Function()? onToggle;
+  final String? leading;
+  final String? leadingText;
+
+  /// Small trailing text (child count) or icon names after the label.
+  final Component? trail;
+
+  /// Buttons shown on hover (add sub-file …). Use [AandiIconButton] with xs size.
+  final List<Component> actions;
+
+  @override
+  Component build(BuildContext context) {
+    return div(
+      classes: 'aandi-nav-item',
+      attributes: {
+        'role': 'treeitem',
+        'tabindex': '0',
+        'style': '--depth:$depth',
+        if (current) 'aria-current': 'page',
+        if (expanded != null) 'aria-expanded': '$expanded',
+      },
+      events: {
+        'click': (_) => onSelect(),
+        'keydown': (e) {
+          final key = (e as dynamic).key as String?;
+          if (key == 'Enter') onSelect();
+          if (expanded != null && ((key == 'ArrowRight' && !expanded!) || (key == 'ArrowLeft' && expanded!))) {
+            onToggle?.call();
+          }
+        },
+      },
+      [
+        if (expanded != null)
+          button(
+            classes: 'aandi-nav-item__toggle',
+            attributes: {'type': 'button', 'aria-label': expanded! ? '접기' : '펼치기', 'tabindex': '-1'},
+            events: {
+              'click': (e) {
+                e.stopPropagation();
+                onToggle?.call();
+              },
+            },
+            [AandiIcon('chevron-right')],
+          )
+        else
+          span(classes: 'aandi-nav-item__toggle aandi-nav-item__toggle--empty', []),
+        if (leadingText != null)
+          span(classes: 'aandi-nav-item__emoji', [Component.text(leadingText!)])
+        else if (leading != null)
+          AandiIcon(leading!),
+        span(classes: 'aandi-nav-item__label', [Component.text(label)]),
+        if (trail != null) span(classes: 'aandi-nav-item__trail', [trail!]),
+        for (final a in actions) span(classes: cls(['aandi-nav-item__action']), [a]),
+      ],
+    );
+  }
+}
+
+/// Small gray section header in a sidebar, with optional actions on the right.
+class AandiNavSection extends StatelessComponent {
+  const AandiNavSection({required this.label, this.actions = const [], super.key});
+
+  final String label;
+  final List<Component> actions;
+
+  @override
+  Component build(BuildContext context) {
+    return div(classes: 'aandi-nav-section', [
+      span([Component.text(label)]),
+      if (actions.isNotEmpty) span(attributes: {'style': 'display:flex;gap:2px'}, actions),
+    ]);
+  }
+}

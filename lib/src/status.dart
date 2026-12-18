@@ -1,0 +1,106 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+
+import 'icon.dart';
+import 'util.dart';
+
+enum AandiTone { neutral, brand, success, warning, danger, ink }
+
+String? _tone(String prefix, AandiTone t) => t == AandiTone.neutral ? null : '$prefix--${t.name}';
+
+/// A status label (A&I "완료" badge). Not clickable.
+class AandiTag extends StatelessComponent {
+  const AandiTag(this.label, {this.tone = AandiTone.neutral, this.icon, this.dot = false, super.key});
+
+  final String label;
+  final AandiTone tone;
+  final String? icon;
+
+  /// Shows a pulsing dot instead of an icon (live states).
+  final bool dot;
+
+  @override
+  Component build(BuildContext context) {
+    return span(classes: cls(['aandi-tag', _tone('aandi-tag', tone)]), [
+      if (dot)
+        span(classes: cls(['aandi-dot', 'aandi-dot--pulse', tone == AandiTone.warning ? 'aandi-dot--warning' : null]), [])
+      else if (icon != null)
+        AandiIcon(icon!),
+      Component.text(label),
+    ]);
+  }
+}
+
+/// An inline message that stays until its cause is fixed.
+class AandiAlert extends StatelessComponent {
+  const AandiAlert({required this.message, this.title, this.tone = AandiTone.brand, this.actions = const [], super.key});
+
+  final String message;
+  final String? title;
+  final AandiTone tone;
+  final List<Component> actions;
+
+  @override
+  Component build(BuildContext context) {
+    final icon = switch (tone) {
+      AandiTone.success => 'success',
+      AandiTone.warning => 'warning',
+      AandiTone.danger => 'error',
+      _ => 'info',
+    };
+    return div(
+      classes: cls(['aandi-alert', tone == AandiTone.brand ? null : _tone('aandi-alert', tone)]),
+      attributes: {'role': tone == AandiTone.danger ? 'alert' : 'status'},
+      [
+        AandiIcon(icon),
+        div(classes: 'aandi-alert__body', [
+          if (title != null) span(classes: 'aandi-alert__title', [Component.text(title!)]),
+          span(classes: 'aandi-alert__desc', [Component.text(message)]),
+        ]),
+        if (actions.isNotEmpty) div(classes: 'aandi-alert__actions', actions),
+      ],
+    );
+  }
+}
+
+/// What an empty list or panel shows.
+class AandiEmptyState extends StatelessComponent {
+  const AandiEmptyState({required this.title, this.icon = 'folder-open', this.description, this.actions = const [], super.key});
+
+  final String title;
+  final String icon;
+  final String? description;
+  final List<Component> actions;
+
+  @override
+  Component build(BuildContext context) {
+    return div(classes: 'aandi-empty', [
+      div(classes: 'aandi-empty__icon', [AandiIcon(icon)]),
+      h3(classes: 'aandi-empty__title', [Component.text(title)]),
+      if (description != null) p(classes: 'aandi-empty__desc', [Component.text(description!)]),
+      if (actions.isNotEmpty) div(classes: 'aandi-empty__actions', actions),
+    ]);
+  }
+}
+
+class AandiSpinner extends StatelessComponent {
+  const AandiSpinner({this.large = false, super.key});
+  final bool large;
+
+  @override
+  Component build(BuildContext context) =>
+      span(classes: cls(['aandi-spinner', large ? 'aandi-spinner--lg aandi-spinner--brand' : null]), attributes: {'role': 'status', 'aria-label': '불러오는 중'}, []);
+}
+
+/// A keyboard key cap.
+class AandiKbd extends StatelessComponent {
+  const AandiKbd(this.keys, {super.key});
+  final List<String> keys;
+
+  @override
+  Component build(BuildContext context) {
+    return span(classes: 'aandi-kbd-group', [
+      for (final k in keys) span(classes: 'aandi-kbd', [Component.text(k)]),
+    ]);
+  }
+}
