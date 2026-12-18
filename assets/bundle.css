@@ -470,6 +470,22 @@ body {
 .aandi-menu__footer { margin: 4px -4px -4px; padding: 8px 12px; border-top: 1px solid var(--line); display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--ink-tertiary); background: var(--fill-hover); border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 @keyframes aandi-pop-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: none; } }
 
+/* List row: pick a person or a channel from a list */
+.aandi-list-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 8px 10px; border: 0; border-radius: var(--radius-md); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--aandi-dur-1) var(--aandi-ease); }
+.aandi-list-row:hover { background: var(--fill-hover); }
+.aandi-list-row:has(input:checked) { background: var(--primary-soft); }
+.aandi-list-row__icon { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: var(--radius-sm); background: var(--fill-muted); color: var(--ink-secondary); }
+.aandi-list-row__icon > .aandi-i { --_s: 16px; }
+.aandi-list-row__text { flex: 1; min-width: 0; display: grid; }
+.aandi-list-row__title { font-size: 15px; line-height: 22px; font-weight: 600; }
+.aandi-list-row__desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13px; line-height: 18px; color: var(--ink-tertiary); }
+.aandi-list-row .aandi-check input { margin: 0; }
+.aandi-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+
+/* A textarea without the frame, for hosts that draw their own (message composer) */
+.aandi-textarea-plain { display: block; width: 100%; margin: 0; padding: 0; border: 0; outline: none; resize: none; background: none; color: inherit; font: inherit; }
+.aandi-textarea-plain::placeholder { color: var(--ink-tertiary); opacity: 1; }
+
 /* Native select, styled like a trigger */
 .aandi-select {
   width: 100%;

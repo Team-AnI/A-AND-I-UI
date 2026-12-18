@@ -111,3 +111,49 @@ class AandiMenuSeparator extends StatelessComponent {
   @override
   Component build(BuildContext context) => div(classes: 'aandi-menu__sep', attributes: {'role': 'separator'}, []);
 }
+
+/// A row in a list you pick from (people, channels): leading visual, title,
+/// description and a trailing element. A button, or a label when [control]
+/// (a checkbox) is the trailing element so the whole row toggles it.
+class AandiListRow extends StatelessComponent {
+  const AandiListRow({
+    required this.title,
+    this.description,
+    this.leading,
+    this.leadingIcon,
+    this.trailing,
+    this.onClick,
+    this.control,
+    super.key,
+  });
+
+  final String title;
+  final String? description;
+  final Component? leading;
+
+  /// A&I icon name, drawn in a gray tile, when there is no [leading].
+  final String? leadingIcon;
+  final Component? trailing;
+  final void Function()? onClick;
+
+  /// A checkbox or radio that the whole row toggles.
+  final Component? control;
+
+  @override
+  Component build(BuildContext context) {
+    final children = <Component>[
+      if (leading != null)
+        leading!
+      else if (leadingIcon != null)
+        span(classes: 'aandi-list-row__icon', [AandiIcon(leadingIcon!)]),
+      span(classes: 'aandi-list-row__text', [
+        span(classes: 'aandi-list-row__title', [Component.text(title)]),
+        if (description != null) span(classes: 'aandi-list-row__desc', [Component.text(description!)]),
+      ]),
+      if (trailing != null) trailing!,
+      if (control != null) control!,
+    ];
+    if (control != null) return label(classes: 'aandi-list-row', children);
+    return button(classes: 'aandi-list-row', attributes: {'type': 'button'}, onClick: onClick, children);
+  }
+}

@@ -136,3 +136,94 @@ class AandiSelect extends StatelessComponent {
     ]);
   }
 }
+
+/// A multi-line text input in the A&I frame. Uncontrolled: the browser keeps
+/// what is typed; give it a new [key] to clear it. [plain] drops the frame
+/// (for a host that draws its own, like a message composer).
+class AandiTextarea extends StatelessComponent {
+  const AandiTextarea({
+    this.initialText = '',
+    this.placeholder,
+    this.rows = 3,
+    this.onInput,
+    this.onKeyDown,
+    this.onBlur,
+    this.plain = false,
+    this.ariaLabel,
+    this.extraClasses,
+    this.attributes,
+    super.key,
+  });
+
+  final String initialText;
+  final String? placeholder;
+  final int rows;
+  final void Function(String value)? onInput;
+  final void Function(dynamic event)? onKeyDown;
+  final void Function()? onBlur;
+  final bool plain;
+
+  /// Accessible name when there is no visible label.
+  final String? ariaLabel;
+  final String? extraClasses;
+  final Map<String, String>? attributes;
+
+  @override
+  Component build(BuildContext context) {
+    final area = textarea(
+      classes: plain ? cls(['aandi-textarea-plain', extraClasses]) : 'aandi-control__input',
+      rows: rows,
+      placeholder: placeholder,
+      attributes: {if (ariaLabel != null) 'aria-label': ariaLabel!, ...?attributes},
+      onInput: onInput,
+      events: {if (onKeyDown != null) 'keydown': (e) => onKeyDown!(e), if (onBlur != null) 'blur': (_) => onBlur!()},
+      [if (initialText.isNotEmpty) Component.text(initialText)],
+    );
+    if (plain) return area;
+    return label(classes: cls(['aandi-control', 'aandi-control--area', extraClasses]), [area]);
+  }
+}
+
+/// A checkbox with an optional label and description.
+class AandiCheckbox extends StatelessComponent {
+  const AandiCheckbox({
+    required this.checked,
+    required this.onChanged,
+    this.text,
+    this.description,
+    this.ariaLabel,
+    this.disabled = false,
+    this.small = false,
+    super.key,
+  });
+
+  final bool checked;
+  final void Function(bool value) onChanged;
+
+  /// The visible label.
+  final String? text;
+  final String? description;
+
+  /// Accessible name when [text] is not shown.
+  final String? ariaLabel;
+  final bool disabled;
+  final bool small;
+
+  @override
+  Component build(BuildContext context) {
+    final box = input<bool>(
+      type: InputType.checkbox,
+      checked: checked,
+      attributes: {if (ariaLabel != null) 'aria-label': ariaLabel!, if (disabled) 'disabled': ''},
+      onChange: (v) => onChanged(v),
+    );
+    return label(classes: cls(['aandi-check', small ? 'aandi-check--sm' : null]), [
+      box,
+      if (text != null)
+        span(classes: 'aandi-check__text', [
+          span([Component.text(text!)]),
+          if (description != null) span(classes: 'aandi-check__desc', [Component.text(description!)]),
+        ]),
+    ]);
+  }
+}

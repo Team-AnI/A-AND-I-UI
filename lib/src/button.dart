@@ -37,11 +37,13 @@ class AandiButton extends StatelessComponent {
     this.size = AandiButtonSize.md,
     this.icon,
     this.trailingIcon,
+    this.leading,
     this.disabled = false,
     this.busy = false,
     this.block = false,
     this.pill = false,
     this.attributes,
+    this.extraClasses,
     super.key,
   });
 
@@ -53,17 +55,22 @@ class AandiButton extends StatelessComponent {
   /// A&I icon names, before / after the label.
   final String? icon;
   final String? trailingIcon;
+
+  /// A component before the label instead of an icon (an avatar stack).
+  final Component? leading;
   final bool disabled;
   final bool busy;
   final bool block;
   final bool pill;
   final Map<String, String>? attributes;
+  final String? extraClasses;
 
   @override
   Component build(BuildContext context) {
     return button(
       classes: cls([
         'aandi-btn',
+        extraClasses,
         _variantClass(variant),
         _sizeClass(size),
         block ? 'aandi-btn--block' : null,
@@ -73,7 +80,7 @@ class AandiButton extends StatelessComponent {
       attributes: {'type': 'button', if (busy) 'aria-busy': 'true', ...?attributes},
       onClick: disabled || busy ? null : onClick,
       [
-        if (icon != null) AandiIcon(icon!),
+        if (leading != null) leading! else if (icon != null) AandiIcon(icon!),
         span([Component.text(label)]),
         if (trailingIcon != null) AandiIcon(trailingIcon!),
       ],
