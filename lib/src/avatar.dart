@@ -5,6 +5,9 @@ import 'util.dart';
 
 enum AandiAvatarSize { xs, sm, md, lg, xl }
 
+/// The dot at the avatar's corner: online (green), away (amber), offline (gray).
+enum AandiPresence { online, away, offline }
+
 /// A person: their initial on a color. Pass [seed] (a stable id: the same
 /// person always gets the same of the six presence colors), a [colorIndex]
 /// (1–6), or a raw [color] as a last resort.
@@ -16,6 +19,7 @@ class AandiAvatar extends StatelessComponent {
     this.colorIndex,
     this.size = AandiAvatarSize.md,
     this.ring = false,
+    this.presence,
     super.key,
   });
 
@@ -25,6 +29,9 @@ class AandiAvatar extends StatelessComponent {
   final int? colorIndex;
   final AandiAvatarSize size;
   final bool ring;
+
+  /// Status dot; null shows none.
+  final AandiPresence? presence;
 
   @override
   Component build(BuildContext context) {
@@ -47,7 +54,29 @@ class AandiAvatar extends StatelessComponent {
         if (index != null) 'data-color': '${((index - 1) % 6) + 1}',
         if (index == null && color != null) 'style': 'background:$color;color:#fff',
       },
-      [Component.text(initial)],
+      [
+        Component.text(initial),
+        if (presence != null)
+          span(
+            classes: cls([
+              'aandi-avatar__status',
+              switch (presence!) {
+                AandiPresence.online => null,
+                AandiPresence.away => 'aandi-avatar__status--away',
+                AandiPresence.offline => 'aandi-avatar__status--off',
+              },
+            ]),
+            attributes: {
+              'role': 'img',
+              'aria-label': switch (presence!) {
+                AandiPresence.online => '접속 중',
+                AandiPresence.away => '자리 비움',
+                AandiPresence.offline => '오프라인',
+              },
+            },
+            [],
+          ),
+      ],
     );
   }
 }
