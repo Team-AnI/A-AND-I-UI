@@ -1,5 +1,6 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:universal_web/web.dart' as web;
 
 import 'icon.dart';
 import 'util.dart';
@@ -66,8 +67,12 @@ class AandiInput extends StatelessComponent {
             if (invalid) 'aria-invalid': 'true',
             if (disabled) 'disabled': '',
           },
-          onInput: onInput,
-          events: {if (onKeyDown != null) 'keydown': (e) => onKeyDown!(e)},
+          // The raw string for every type: jaspr would hand date and time
+          // inputs over as DateTime (and throw on an empty one).
+          events: {
+            if (onInput != null) 'input': (e) => onInput!((e.target as web.HTMLInputElement).value),
+            if (onKeyDown != null) 'keydown': (e) => onKeyDown!(e),
+          },
         ),
         if (trailing != null) trailing!,
       ],
@@ -224,6 +229,49 @@ class AandiCheckbox extends StatelessComponent {
           span([Component.text(text!)]),
           if (description != null) span(classes: 'aandi-check__desc', [Component.text(description!)]),
         ]),
+    ]);
+  }
+}
+
+/// An on/off switch (`.aandi-switch`): for settings that apply at once, like
+/// turning a workflow on. Use [AandiCheckbox] for choices that are submitted.
+class AandiSwitch extends StatelessComponent {
+  const AandiSwitch({
+    required this.checked,
+    required this.onChanged,
+    this.text,
+    this.ariaLabel,
+    this.disabled = false,
+    this.small = false,
+    super.key,
+  });
+
+  final bool checked;
+  final void Function(bool value) onChanged;
+
+  /// The visible label, after the switch.
+  final String? text;
+
+  /// Accessible name when [text] is not shown.
+  final String? ariaLabel;
+  final bool disabled;
+  final bool small;
+
+  @override
+  Component build(BuildContext context) {
+    return label(classes: cls(['aandi-switch', small ? 'aandi-switch--sm' : null]), [
+      input<bool>(
+        type: InputType.checkbox,
+        checked: checked,
+        attributes: {
+          'role': 'switch',
+          'aria-checked': '$checked',
+          if (ariaLabel != null) 'aria-label': ariaLabel!,
+          if (disabled) 'disabled': '',
+        },
+        onChange: (v) => onChanged(v),
+      ),
+      if (text != null) Component.text(text!),
     ]);
   }
 }
