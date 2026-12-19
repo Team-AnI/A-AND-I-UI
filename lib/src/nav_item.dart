@@ -1,5 +1,6 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
+import 'package:universal_web/web.dart' as web;
 
 import 'icon.dart';
 import 'util.dart';
@@ -58,7 +59,8 @@ class AandiNavItem extends StatelessComponent {
       events: {
         'click': (_) => onSelect(),
         'keydown': (e) {
-          final key = (e as dynamic).key as String?;
+          // A typed cast: `(e as dynamic).key` throws once compiled to JS.
+          final key = (e as web.KeyboardEvent).key;
           if (key == 'Enter') onSelect();
           if (expanded != null && ((key == 'ArrowRight' && !expanded!) || (key == 'ArrowLeft' && expanded!))) {
             onToggle?.call();
