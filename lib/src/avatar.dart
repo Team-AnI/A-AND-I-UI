@@ -8,9 +8,10 @@ enum AandiAvatarSize { xs, sm, md, lg, xl }
 /// The dot at the avatar's corner: online (green), away (amber), offline (gray).
 enum AandiPresence { online, away, offline }
 
-/// A person: their initial on a color. Pass [seed] (a stable id: the same
-/// person always gets the same of the six presence colors), a [colorIndex]
-/// (1–6), or a raw [color] as a last resort.
+/// A person: their photo ([image]) or their initial on a color. Pass [seed]
+/// (a stable id: the same person always gets the same of the six presence
+/// colors), a [colorIndex] (1–6), or a raw [color] as a last resort. The color
+/// stays behind the photo while it loads.
 class AandiAvatar extends StatelessComponent {
   const AandiAvatar({
     required this.name,
@@ -20,10 +21,14 @@ class AandiAvatar extends StatelessComponent {
     this.size = AandiAvatarSize.md,
     this.ring = false,
     this.presence,
+    this.image,
     super.key,
   });
 
   final String name;
+
+  /// Photo URL (http or https). Null, empty or anything else shows the initial.
+  final String? image;
   final String? seed;
   final String? color;
   final int? colorIndex;
@@ -37,6 +42,7 @@ class AandiAvatar extends StatelessComponent {
   Component build(BuildContext context) {
     final initial = name.isEmpty ? '?' : name.substring(0, 1);
     final index = colorIndex ?? (seed == null ? null : presenceIndex(seed!));
+    final photo = image != null && (image!.startsWith('https://') || image!.startsWith('http://')) ? image : null;
     return span(
       classes: cls([
         'aandi-avatar',
@@ -55,7 +61,10 @@ class AandiAvatar extends StatelessComponent {
         if (index == null && color != null) 'style': 'background:$color;color:#fff',
       },
       [
-        Component.text(initial),
+        if (photo != null)
+          img(src: photo, alt: '', attributes: {'referrerpolicy': 'no-referrer', 'loading': 'lazy', 'decoding': 'async'})
+        else
+          Component.text(initial),
         if (presence != null)
           span(
             classes: cls([
@@ -92,10 +101,19 @@ int presenceIndex(String seed) {
 
 /// Overlapping avatars with a "+N" at the end.
 class AandiAvatarStack extends StatelessComponent {
-  const AandiAvatarStack({required this.people, this.max = 3, this.size = AandiAvatarSize.sm, super.key});
+  const AandiAvatarStack({
+    required this.people,
+    this.images = const {},
+    this.max = 3,
+    this.size = AandiAvatarSize.sm,
+    super.key,
+  });
 
   /// (name, seed) pairs; the seed picks the color (see [AandiAvatar.seed]).
   final List<(String, String)> people;
+
+  /// Photo URLs by seed (see [AandiAvatar.image]).
+  final Map<String, String> images;
   final int max;
   final AandiAvatarSize size;
 
@@ -104,7 +122,7 @@ class AandiAvatarStack extends StatelessComponent {
     final shown = people.take(max).toList();
     final more = people.length - shown.length;
     return span(classes: 'aandi-avatar-stack', [
-      for (final (name, seed) in shown) AandiAvatar(name: name, seed: seed, size: size),
+      for (final (name, seed) in shown) AandiAvatar(name: name, seed: seed, image: images[seed], size: size),
       if (more > 0)
         span(
           classes: cls([
