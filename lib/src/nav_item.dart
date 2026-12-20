@@ -21,6 +21,12 @@ class AandiNavItem extends StatelessComponent {
     this.unread = false,
     this.trail,
     this.actions = const [],
+    this.draggable = false,
+    this.onDragStart,
+    this.onDragOver,
+    this.onDrop,
+    this.onDragEnd,
+    this.extraClasses,
     super.key,
   });
 
@@ -45,16 +51,28 @@ class AandiNavItem extends StatelessComponent {
   /// Buttons shown on hover (add sub-file …). Use [AandiIconButton] with xs size.
   final List<Component> actions;
 
+  /// Lets the row be dragged (HTML drag and drop). The handlers get the raw
+  /// [web.DragEvent]; call `preventDefault()` in [onDragOver] to accept a drop.
+  final bool draggable;
+  final void Function(web.DragEvent e)? onDragStart;
+  final void Function(web.DragEvent e)? onDragOver;
+  final void Function(web.DragEvent e)? onDrop;
+  final void Function(web.DragEvent e)? onDragEnd;
+
+  /// More classes on the row, e.g. a drop indicator from the caller.
+  final String? extraClasses;
+
   @override
   Component build(BuildContext context) {
     return div(
-      classes: cls(['aandi-nav-item', unread ? 'aandi-nav-item--unread' : null]),
+      classes: cls(['aandi-nav-item', unread ? 'aandi-nav-item--unread' : null, extraClasses]),
       attributes: {
         'role': 'treeitem',
         'tabindex': '0',
         'style': '--depth:$depth',
         if (current) 'aria-current': 'page',
         if (expanded != null) 'aria-expanded': '$expanded',
+        if (draggable) 'draggable': 'true',
       },
       events: {
         'click': (_) => onSelect(),
@@ -66,6 +84,10 @@ class AandiNavItem extends StatelessComponent {
             onToggle?.call();
           }
         },
+        if (onDragStart != null) 'dragstart': (e) => onDragStart!(e as web.DragEvent),
+        if (onDragOver != null) 'dragover': (e) => onDragOver!(e as web.DragEvent),
+        if (onDrop != null) 'drop': (e) => onDrop!(e as web.DragEvent),
+        if (onDragEnd != null) 'dragend': (e) => onDragEnd!(e as web.DragEvent),
       },
       [
         if (expanded != null)
