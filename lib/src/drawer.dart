@@ -83,7 +83,7 @@ class _AandiDrawerState extends State<AandiDrawer> {
     } else {
       final back = _returnFocus;
       _returnFocus = null;
-      if (back != null && back.isConnected) Timer.run(back.focus);
+      if (back != null && back.isConnected) Timer.run(() => back.focus());
     }
   }
 
