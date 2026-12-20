@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:js_interop';
 
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
@@ -34,20 +35,62 @@ class AandiDrawer extends StatefulComponent {
   State<AandiDrawer> createState() => _AandiDrawerState();
 }
 
+/// Must match the breakpoint of `.aandi-drawer--narrow` in bundle.css.
+const _narrowMedia = '(max-width: 720px)';
+
 class _AandiDrawerState extends State<AandiDrawer> {
   StreamSubscription<web.KeyboardEvent>? _keys;
+  StreamSubscription<web.Event>? _media;
+  final _narrow = web.window.matchMedia(_narrowMedia);
+
+  /// Focus before opening, given back on close.
+  web.HTMLElement? _returnFocus;
+  final _id = 'aandi-drawer-${_seq++}';
+  static var _seq = 0;
+
+  /// Acting as a drawer right now (not stepped aside on a wide screen).
+  bool get _active => component.open && (!component.narrowOnly || _narrow.matches);
 
   @override
   void initState() {
     super.initState();
     _keys = const web.EventStreamProvider<web.KeyboardEvent>('keydown').forTarget(web.document).listen((e) {
-      if (component.open && e.key == 'Escape') component.onClose();
+      if (_active && e.key == 'Escape' && !e.defaultPrevented) component.onClose();
     });
+    // Widened past the breakpoint while open: there is no drawer any more.
+    _media = const web.EventStreamProvider<web.Event>('change').forTarget(_narrow).listen((_) {
+      if (!component.narrowOnly || !component.open) return;
+      if (_narrow.matches) {
+        setState(() {}); // back to a drawer: dialog roles again
+      } else {
+        component.onClose();
+      }
+    });
+  }
+
+  @override
+  void didUpdateComponent(AandiDrawer oldComponent) {
+    super.didUpdateComponent(oldComponent);
+    if (component.open == oldComponent.open) return;
+    if (component.open) {
+      final active = web.document.activeElement;
+      _returnFocus = active != null && active.isA<web.HTMLElement>() ? active as web.HTMLElement : null;
+      // After this build has reached the DOM.
+      Timer.run(() {
+        final panel = web.document.getElementById(_id);
+        if (_active && panel != null && panel.isA<web.HTMLElement>()) (panel as web.HTMLElement).focus();
+      });
+    } else {
+      final back = _returnFocus;
+      _returnFocus = null;
+      if (back != null && back.isConnected) Timer.run(back.focus);
+    }
   }
 
   @override
   void dispose() {
     _keys?.cancel();
+    _media?.cancel();
     super.dispose();
   }
 
@@ -69,7 +112,8 @@ class _AandiDrawerState extends State<AandiDrawer> {
         div(
           classes: 'aandi-drawer__panel',
           attributes: {
-            if (component.open) ...{'role': 'dialog', 'aria-modal': 'true', 'aria-label': component.label},
+            'id': _id,
+            if (_active) ...{'role': 'dialog', 'aria-modal': 'true', 'aria-label': component.label, 'tabindex': '-1'},
           },
           [component.child],
         ),
