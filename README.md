@@ -7,7 +7,7 @@ tags, dialogs and icons as every other A&I service.
 - `assets/bundle.css`: every `aandi-*` component style and the Lucide icon set.
 - `lib/`: Jaspr components that emit the matching markup (`AandiButton`,
   `AandiIconButton`, `AandiIcon`, `AandiInput`, `AandiSelect`, `AandiMenu`,
-  `AandiDialog`, `AandiTabs`, `AandiTag`, `AandiAlert`, `AandiAvatar`,
+  `AandiDialog`, `AandiDrawer`, `AandiTabs`, `AandiTag`, `AandiAlert`, `AandiAvatar`,
   `AandiNavItem`, `AandiEmptyState`, …).
 
 Apps use the components, never raw class names or colors. Then:

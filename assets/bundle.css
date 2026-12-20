@@ -820,6 +820,19 @@ body {
 @keyframes aandi-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes aandi-dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } to { opacity: 1; transform: none; } }
 
+/* ---------- Drawer (AandiDrawer) ----------
+   A panel that slides in from the left over a scrim. --narrow: only below
+   720px; wider, the wrapper steps aside (display: contents) and the content
+   sits in the page as usual. */
+.aandi-drawer__scrim { position: fixed; inset: 0; z-index: var(--z-modal); background: var(--scrim); opacity: 0; visibility: hidden; transition: opacity var(--aandi-dur-3) var(--aandi-ease-out), visibility 0s linear var(--aandi-dur-3); }
+.aandi-drawer__panel { position: fixed; top: 0; bottom: 0; left: 0; z-index: var(--z-modal); display: flex; flex-direction: column; width: min(300px, 86vw); max-width: 100%; overflow: hidden; background: var(--bg-subtle); box-shadow: var(--shadow-3); transform: translateX(-100%); visibility: hidden; transition: transform var(--aandi-dur-3) var(--aandi-ease-out), visibility 0s linear var(--aandi-dur-3); }
+.aandi-drawer--open > .aandi-drawer__scrim { opacity: 1; visibility: visible; transition-delay: 0s; }
+.aandi-drawer--open > .aandi-drawer__panel { transform: none; visibility: visible; transition-delay: 0s; }
+@media (min-width: 721px) {
+  .aandi-drawer--narrow, .aandi-drawer--narrow > .aandi-drawer__panel { display: contents; }
+  .aandi-drawer--narrow > .aandi-drawer__scrim { display: none; }
+}
+
 /* ---------- Spinner, progress, skeleton ---------- */
 .aandi-spinner { --_size: 20px; width: var(--_size); height: var(--_size); flex: none; border-radius: 50%; border: 2px solid var(--fill-active); border-top-color: var(--ink); animation: aandi-spin 700ms linear infinite; }
 .aandi-spinner--sm { --_size: 16px; }
