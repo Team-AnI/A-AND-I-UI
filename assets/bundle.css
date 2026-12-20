@@ -870,7 +870,10 @@ body {
   align-items: center;
   gap: 6px;
   height: 32px;
-  padding: 0 6px 0 calc(6px + var(--depth, 0) * 18px);
+  /* Full 18px steps for the first 4 levels, 8px after that, and never more
+     than 40% of the row so deep trees keep room for the label. */
+  padding: 0 6px 0 min(calc(6px + min(var(--depth, 0), 4) * 18px + max(var(--depth, 0) - 4, 0) * 8px), 40%);
+  min-width: 0;
   border-radius: var(--radius-sm);
   color: var(--ink-secondary);
   font-size: 14px;
@@ -894,10 +897,17 @@ body {
 .aandi-nav-item[aria-expanded="true"] .aandi-nav-item__toggle { transform: rotate(90deg); }
 .aandi-nav-item__toggle--empty { visibility: hidden; }
 .aandi-nav-item__label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.aandi-nav-item > :not(.aandi-nav-item__label) { flex-shrink: 0; }
 .aandi-nav-item__trail { display: flex; align-items: center; gap: 2px; color: var(--ink-tertiary); font-size: 12px; font-variant-numeric: tabular-nums; }
 .aandi-nav-item__action { opacity: 0; transition: opacity var(--aandi-dur-1) var(--aandi-ease); }
 .aandi-nav-item:hover .aandi-nav-item__action, .aandi-nav-item:focus-within .aandi-nav-item__action { opacity: 1; }
+/* Hidden actions take no room, so a deep row's label keeps its width. */
+.aandi-nav-item:not(:hover):not(:focus-within) .aandi-nav-item__action { display: none; }
 .aandi-nav-section { display: flex; align-items: center; justify-content: space-between; padding: 16px 8px 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-tertiary); }
+/* Resizer: a drag handle over a panel's right edge (AandiResizer) */
+.aandi-resizer { width: 8px; cursor: col-resize; touch-action: none; outline: none; }
+.aandi-resizer::after { content: ""; display: block; width: 2px; height: 100%; margin: 0 auto; background: transparent; transition: background-color var(--aandi-dur-1) var(--aandi-ease); }
+.aandi-resizer:hover::after, .aandi-resizer:focus-visible::after, .aandi-resizer--dragging::after { background: var(--focus-ring); }
 /* Solid variant: the A&I admin sidebar */
 .aandi-nav--solid { gap: 4px; }
 .aandi-nav--solid .aandi-nav-item { height: 40px; padding: 0 12px; gap: 10px; border-radius: var(--radius-md); font-weight: 600; }

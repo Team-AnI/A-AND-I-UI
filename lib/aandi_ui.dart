@@ -12,5 +12,6 @@ export 'src/field.dart';
 export 'src/icon.dart';
 export 'src/menu.dart';
 export 'src/nav_item.dart';
+export 'src/resizer.dart';
 export 'src/status.dart';
 export 'src/tabs.dart';

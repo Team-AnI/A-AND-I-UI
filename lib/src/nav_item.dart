@@ -88,7 +88,18 @@ class AandiNavItem extends StatelessComponent {
           span(classes: 'aandi-nav-item__emoji', [Component.text(leadingText!)])
         else if (leading != null)
           AandiIcon(leading!),
-        span(classes: 'aandi-nav-item__label', [Component.text(label)]),
+        span(
+          classes: 'aandi-nav-item__label',
+          events: {
+            // Ellipsized label: show the full text as a tooltip. Checked on
+            // hover because only then is the rendered width known.
+            'mouseenter': (e) {
+              final el = e.currentTarget as web.HTMLElement;
+              el.title = el.scrollWidth > el.clientWidth ? label : '';
+            },
+          },
+          [Component.text(label)],
+        ),
         if (trail != null) span(classes: 'aandi-nav-item__trail', [trail!]),
         for (final a in actions) span(classes: cls(['aandi-nav-item__action']), [a]),
       ],
