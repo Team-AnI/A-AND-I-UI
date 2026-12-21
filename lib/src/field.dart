@@ -134,7 +134,9 @@ class AandiSelect extends StatelessComponent {
         attributes: {if (disabled) 'disabled': ''},
         onChange: (v) => onChange(v.isEmpty ? '' : v.first),
         [
-          for (final (v, text) in options) option(value: v, [Component.text(text)]),
+          // `selected` on the option too: the select's value alone is applied
+          // before its options exist, and the browser falls back to the first.
+          for (final (v, text) in options) option(value: v, selected: v == value, [Component.text(text)]),
         ],
       ),
       AandiIcon('chevrons-up-down'),

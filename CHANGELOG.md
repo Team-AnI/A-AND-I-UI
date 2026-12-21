@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0
+
+- New: `AandiTable` / `AandiColumn` (data table; one-line cells, sideways scroll on narrow screens, clickable rows with Enter).
+- New: `AandiPagination` (summary + page numbers with gaps) and `aandiPageWindow`.
+- New: `AandiToasts` + `AandiToaster` + `AandiToast` (Dart side of the existing toast styles; one at a time, auto-dismiss).
+- New: `AandiSkeleton` (Dart side of the existing skeleton style).
+- CSS: `.aandi-table*`, `.aandi-pagination`, `.aandi-page`, `.aandi-toaster`.
+- Fix: `AandiSelect` showed the first option instead of `value` when first drawn (options now carry `selected`).
+
 ## 1.0.0
 
 - First standalone release, split from `Team-AnI/AIVE` `packages/aandi_ui` (history preserved).

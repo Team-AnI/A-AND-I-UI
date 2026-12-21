@@ -149,3 +149,22 @@ class AandiCountBadge extends StatelessComponent {
     );
   }
 }
+
+/// A gray shimmering placeholder while content loads. [width]/[height] are CSS lengths.
+class AandiSkeleton extends StatelessComponent {
+  const AandiSkeleton({this.width = '100%', this.height = '14px', this.radius, super.key});
+
+  final String width;
+  final String height;
+  final String? radius;
+
+  @override
+  Component build(BuildContext context) => span(
+    classes: 'aandi-skeleton',
+    attributes: {
+      'aria-hidden': 'true',
+      'style': 'width:$width;height:$height${radius == null ? '' : ';border-radius:$radius'}',
+    },
+    [],
+  );
+}

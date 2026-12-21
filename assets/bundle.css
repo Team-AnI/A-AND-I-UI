@@ -952,7 +952,45 @@ body {
 .aandi-empty__actions { display: flex; gap: 8px; margin-top: 12px; }
 
 /* ---------- motion preference ---------- */
+/* ---------- Table (AandiTable) ----------
+   A data table in a bordered frame. Header row sticks while the page scrolls.
+   --interactive: rows open something on click (hover tint, focus ring). */
+.aandi-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.aandi-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 20px; color: var(--ink); }
+.aandi-table th { position: sticky; top: 0; z-index: 1; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--bg-subtle); color: var(--ink-tertiary); font-size: 12px; line-height: 16px; font-weight: 600; text-align: left; white-space: nowrap; }
+.aandi-table td { height: 52px; padding: 0 16px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.aandi-table__cell--wrap { white-space: normal; }
+.aandi-table tbody tr:last-child td { border-bottom: 0; }
+.aandi-table--compact td { height: 40px; }
+.aandi-table--interactive tbody tr { cursor: pointer; transition: background-color var(--aandi-dur-1) var(--aandi-ease); }
+.aandi-table--interactive tbody tr:hover { background: var(--fill-hover); }
+.aandi-table--interactive tbody tr:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.aandi-table__cell--num { text-align: right; font-variant-numeric: tabular-nums; }
+.aandi-table th.aandi-table__cell--num { text-align: right; }
+.aandi-table__cell--mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--ink-secondary); }
+.aandi-table__cell--muted { color: var(--ink-tertiary); }
+.aandi-table__cell--strong { font-weight: 600; }
+.aandi-table__cell--actions { width: 1%; white-space: nowrap; text-align: right; }
+.aandi-table__empty > td { height: auto; padding: 0; }
+
+/* ---------- Pagination (AandiPagination) ----------
+   Summary on the left ("1–20 / 134명"), pages on the right. */
+.aandi-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 18px; color: var(--ink-tertiary); font-variant-numeric: tabular-nums; }
+.aandi-pagination__pages { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.aandi-page { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border: 0; border-radius: var(--radius-sm); background: none; color: var(--ink-secondary); font: inherit; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--aandi-dur-1) var(--aandi-ease), color var(--aandi-dur-1) var(--aandi-ease); }
+.aandi-page:hover:not(:disabled):not([aria-current="page"]) { background: var(--fill-hover); color: var(--ink); }
+.aandi-page[aria-current="page"] { background: var(--primary-soft); color: var(--primary-text); cursor: default; }
+.aandi-page:disabled { color: var(--ink-disabled); cursor: default; }
+.aandi-page:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.aandi-page--gap { min-width: 20px; padding: 0; cursor: default; }
+
+/* ---------- Toaster (AandiToaster) ----------
+   Where toasts appear: bottom center, newest last. */
+.aandi-toaster { position: fixed; left: 50%; bottom: 24px; z-index: var(--z-toast); display: grid; gap: 8px; justify-items: center; transform: translateX(-50%); pointer-events: none; }
+.aandi-toaster > .aandi-toast { pointer-events: auto; }
+
 @media (prefers-reduced-motion: reduce) {
+  .aandi-table--interactive tbody tr, .aandi-page { transition: none; }
   .aandi-root *, .aandi-root *::before, .aandi-root *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; }
   .aandi-spinner, .aandi-i--spin, .aandi-btn[aria-busy="true"]::after { animation-duration: 2.4s !important; }
   .aandi-skeleton, .aandi-dot--pulse::after { animation: none !important; }

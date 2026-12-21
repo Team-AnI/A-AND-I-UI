@@ -62,7 +62,11 @@ class AandiAvatar extends StatelessComponent {
       },
       [
         if (photo != null)
-          img(src: photo, alt: '', attributes: {'referrerpolicy': 'no-referrer', 'loading': 'lazy', 'decoding': 'async'})
+          img(
+            src: photo,
+            alt: '',
+            attributes: {'referrerpolicy': 'no-referrer', 'loading': 'lazy', 'decoding': 'async'},
+          )
         else
           Component.text(initial),
         if (presence != null)
