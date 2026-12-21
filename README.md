@@ -26,7 +26,7 @@ dependencies:
   aandi_ui:
     git:
       url: https://github.com/Team-AnI/A-AND-I-UI.git
-      ref: v1.1.0
+      ref: v1.2.0
 ```
 
 Pin `ref` to a release tag. To upgrade, change the tag and run `dart pub upgrade aandi_ui`.

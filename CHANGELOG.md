@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Add `AandiCard`: bordered surface, optional raised shadow, clickable with Enter.
+- Add `AandiProgress`: share-of-a-whole bar with brand/success/warning/danger tones and an indeterminate state.
+- Add `AandiStat`: dashboard number with an icon tile, label and hint.
+- Add the `--font-mono` token.
+
 ## 1.1.0
 
 - New: `AandiTable` / `AandiColumn` (data table; one-line cells, sideways scroll on narrow screens, clickable rows with Enter).

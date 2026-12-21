@@ -8,6 +8,7 @@ library;
 export 'src/avatar.dart';
 export 'src/button.dart';
 export 'src/dialog.dart';
+export 'src/display.dart';
 export 'src/drawer.dart';
 export 'src/field.dart';
 export 'src/icon.dart';
