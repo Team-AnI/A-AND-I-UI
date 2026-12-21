@@ -23,10 +23,14 @@ Apps use the components, never raw class names or colors. Then:
 ```yaml
 dependencies:
   aandi_ui:
-    path: ../packages/aandi_ui
+    git:
+      url: https://github.com/Team-AnI/A-AND-I-UI.git
+      ref: v1.0.0
 ```
 
-Serve `assets/` at `/aandi/` and link it before the app's own CSS:
+Pin `ref` to a release tag. To upgrade, change the tag and run `dart pub upgrade aandi_ui`.
+
+Serve this package's `assets/` at `/aandi/` (copy them from the resolved package path in `.dart_tool/package_config.json` into your web root at build time) and link it before the app's own CSS:
 
 ```html
 <html lang="ko" data-theme="light">
@@ -40,3 +44,9 @@ AandiButton(label: '새 파일', icon: 'file-plus', variant: AandiButtonVariant.
 
 Icon names are the A&I short names (see the Icons page of the design system),
 e.g. `search`, `folder`, `file-text`, `more`, `trash`.
+
+## Releasing
+
+1. Replace `assets/tokens.css` / `assets/bundle.css` with the files exported from the A&I Design System, or edit `lib/`.
+2. Bump `version` in `pubspec.yaml` and add an entry to `CHANGELOG.md` (semver: a breaking component API change is a major bump).
+3. Commit, then tag `vX.Y.Z` and push the tag. Apps update their `ref`.
