@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.1
+
+- `AandiAvatarSize.xxl` (96px) and `AandiMenu.above` (menu opens upward), from AIVE huddle view.
+- Icon: `network` (`.aandi-i--network`).
+
 ## 1.3.0
 
 - Fix: `AandiResizer` drags reliably. Moves after the press come from `window`

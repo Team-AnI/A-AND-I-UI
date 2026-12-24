@@ -3,7 +3,8 @@ import 'package:jaspr/jaspr.dart';
 
 import 'util.dart';
 
-enum AandiAvatarSize { xs, sm, md, lg, xl }
+/// xxl (96px) is for call tiles (the huddle screen).
+enum AandiAvatarSize { xs, sm, md, lg, xl, xxl }
 
 /// The dot at the avatar's corner: online (green), away (amber), offline (gray).
 enum AandiPresence { online, away, offline }
@@ -52,6 +53,7 @@ class AandiAvatar extends StatelessComponent {
           AandiAvatarSize.md => null,
           AandiAvatarSize.lg => 'aandi-avatar--lg',
           AandiAvatarSize.xl => 'aandi-avatar--xl',
+          AandiAvatarSize.xxl => 'aandi-avatar--xxl',
         },
         ring ? 'aandi-avatar--ring' : null,
       ]),
@@ -138,6 +140,7 @@ class AandiAvatarStack extends StatelessComponent {
               AandiAvatarSize.md => null,
               AandiAvatarSize.lg => 'aandi-avatar--lg',
               AandiAvatarSize.xl => 'aandi-avatar--xl',
+              AandiAvatarSize.xxl => 'aandi-avatar--xxl',
             },
           ]),
           [Component.text('+$more')],
