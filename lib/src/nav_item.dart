@@ -130,16 +130,43 @@ class AandiNavItem extends StatelessComponent {
 }
 
 /// Small gray section header in a sidebar, with optional actions on the right.
+///
+/// With [onToggle] the label becomes a button that folds the section
+/// (`aria-expanded`, chevron like [AandiNavItem]). [expanded] defaults to true;
+/// the caller decides what to hide. [badge] shows after the label, e.g. an
+/// unread count while folded.
 class AandiNavSection extends StatelessComponent {
-  const AandiNavSection({required this.label, this.actions = const [], super.key});
+  const AandiNavSection({
+    required this.label,
+    this.actions = const [],
+    this.expanded = true,
+    this.onToggle,
+    this.badge,
+    super.key,
+  });
 
   final String label;
   final List<Component> actions;
+  final bool expanded;
+  final void Function()? onToggle;
+  final Component? badge;
 
   @override
   Component build(BuildContext context) {
     return div(classes: 'aandi-nav-section', [
-      span([Component.text(label)]),
+      if (onToggle != null)
+        button(
+          classes: 'aandi-nav-section__toggle',
+          attributes: {'type': 'button', 'aria-expanded': '$expanded', 'title': expanded ? '$label 접기' : '$label 펼치기'},
+          events: {'click': (_) => onToggle!()},
+          [
+            AandiIcon('chevron-right', size: AandiIconSize.xs),
+            span(classes: 'aandi-nav-section__label', [Component.text(label)]),
+            if (badge != null) badge!,
+          ],
+        )
+      else
+        span([Component.text(label), if (badge != null) badge!]),
       if (actions.isNotEmpty) span(attributes: {'style': 'display:flex;gap:2px'}, actions),
     ]);
   }
