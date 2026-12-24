@@ -7,10 +7,20 @@ import 'util.dart';
 /// A floating menu panel. Place it inside a `position: relative` parent
 /// (or [AandiDropdown]); [alignEnd] anchors it to the right edge.
 class AandiMenu extends StatelessComponent {
-  const AandiMenu({required this.children, this.alignEnd = false, this.width, this.extraClasses, super.key});
+  const AandiMenu({
+    required this.children,
+    this.alignEnd = false,
+    this.above = false,
+    this.width,
+    this.extraClasses,
+    super.key,
+  });
 
   final List<Component> children;
   final bool alignEnd;
+
+  /// Opens upward, for triggers near the bottom of the screen.
+  final bool above;
   final int? width;
   final String? extraClasses;
 
@@ -22,9 +32,9 @@ class AandiMenu extends StatelessComponent {
         'role': 'menu',
         'style': [
           'position:absolute',
-          'top:calc(100% + 6px)',
+          above ? 'bottom:calc(100% + 6px);top:auto' : 'top:calc(100% + 6px)',
           alignEnd ? 'right:0;left:auto' : 'left:0',
-          alignEnd ? '--aandi-origin:top right' : '--aandi-origin:top left',
+          '--aandi-origin:${above ? 'bottom' : 'top'} ${alignEnd ? 'right' : 'left'}',
           if (width != null) 'width:${width}px;max-width:none',
         ].join(';'),
       },
