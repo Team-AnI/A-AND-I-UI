@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.0
+
+- Fix: `AandiResizer` drags reliably. Moves after the press come from `window`
+  (`pointermove`/`pointerup`/`pointercancel`/`blur`) instead of pointer capture
+  on the handle, so the drag survives rebuilds and the pointer crossing iframes
+  or editors. `clientX`/`clientY` are read as JS numbers: real mice report
+  fractions, and reading them as `int` threw in JS so the drag never started.
+- `AandiResizer`: new `axis` (`AandiResizerAxis.column`, the default, or
+  `.row` for a height handle where dragging up grows the panel below). Existing
+  arguments are unchanged.
+- CSS: `.aandi-resizer--row`; while dragging, `body.aandi-resizing` blocks text
+  selection and iframe mouse handling and pins the cursor
+  (`aandi-resizing--col` / `--row`).
+- `AandiNavSection`: `expanded`, `onToggle` (the label becomes a fold button
+  with a chevron) and `badge`. CSS `.aandi-nav-section__toggle`, `__label`.
+- `AandiSkeleton`: `circle`. New `AandiSkeletonGroup` (one `role="status"`
+  label, fades in after 200ms so fast loads do not flash).
+- Icons: `arrow-right-left`, `headphones`, `mic`, `mic-off`, `phone-off`, `workflow`.
+- These come from the copy in `Team-AnI/AIVE` (`packages/aandi_ui`) after the split.
+
 ## 1.2.0
 
 - Add `AandiCard`: bordered surface, optional raised shadow, clickable with Enter.

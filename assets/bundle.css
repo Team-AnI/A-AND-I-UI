@@ -849,6 +849,9 @@ body {
 .aandi-progress--danger .aandi-progress__bar { background: var(--danger); }
 @keyframes aandi-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
 .aandi-skeleton { display: block; border-radius: var(--radius-xs); background: var(--fill-muted); background-image: linear-gradient(90deg, transparent, var(--fill-hover), transparent); background-size: 200% 100%; animation: aandi-shimmer 1.4s ease-in-out infinite; }
+.aandi-skeleton--circle { flex: none; border-radius: 50%; }
+/* AandiSkeletonGroup: hidden for 200ms so fast loads do not flash */
+.aandi-skeleton-group { animation: aandi-fade var(--aandi-dur-2) var(--aandi-ease) 200ms both; }
 @keyframes aandi-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 
 /* ---------- Breadcrumb ---------- */
@@ -922,10 +925,24 @@ body {
 /* Hidden actions take no room, so a deep row's label keeps its width. */
 .aandi-nav-item:not(:hover):not(:focus-within) .aandi-nav-item__action { display: none; }
 .aandi-nav-section { display: flex; align-items: center; justify-content: space-between; padding: 16px 8px 6px; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-tertiary); }
-/* Resizer: a drag handle over a panel's right edge (AandiResizer) */
+/* Foldable section header (AandiNavSection onToggle): the label is a button whose chevron turns like .aandi-nav-item__toggle. */
+.aandi-nav-section__toggle { display: inline-flex; align-items: center; gap: 4px; min-width: 0; margin: -2px 0 -2px -4px; padding: 2px 6px 2px 2px; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; cursor: pointer; }
+.aandi-nav-section__toggle:hover { background: var(--fill-hover); color: var(--ink); }
+.aandi-nav-section__toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.aandi-nav-section__toggle > .aandi-i { transition: transform var(--aandi-dur-2) var(--aandi-ease); }
+.aandi-nav-section__toggle[aria-expanded="true"] > .aandi-i { transform: rotate(90deg); }
+.aandi-nav-section__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Resizer: a drag handle over a panel's edge (AandiResizer) */
 .aandi-resizer { width: 8px; cursor: col-resize; touch-action: none; outline: none; }
 .aandi-resizer::after { content: ""; display: block; width: 2px; height: 100%; margin: 0 auto; background: transparent; transition: background-color var(--aandi-dur-1) var(--aandi-ease); }
 .aandi-resizer:hover::after, .aandi-resizer:focus-visible::after, .aandi-resizer--dragging::after { background: var(--focus-ring); }
+.aandi-resizer--row { width: auto; height: 8px; cursor: row-resize; }
+.aandi-resizer--row::after { width: 100%; height: 2px; margin: 3px 0 0; }
+/* While dragging: no text selection, frames and editors ignore the mouse, the cursor stays put. */
+body.aandi-resizing { user-select: none; -webkit-user-select: none; }
+body.aandi-resizing iframe { pointer-events: none; }
+body.aandi-resizing--col, body.aandi-resizing--col * { cursor: col-resize !important; }
+body.aandi-resizing--row, body.aandi-resizing--row * { cursor: row-resize !important; }
 /* Solid variant: the A&I admin sidebar */
 .aandi-nav--solid { gap: 4px; }
 .aandi-nav--solid .aandi-nav-item { height: 40px; padding: 0 12px; gap: 10px; border-radius: var(--radius-md); font-weight: 600; }
@@ -1021,6 +1038,7 @@ body {
 .aandi-i--chevrons-up-down { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m7 15 5 5 5-5' /> <path d='m7 9 5-5 5 5' /></svg>"); }
 .aandi-i--arrow-left { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m12 19-7-7 7-7' /> <path d='M19 12H5' /></svg>"); }
 .aandi-i--arrow-right { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14' /> <path d='m12 5 7 7-7 7' /></svg>"); }
+.aandi-i--arrow-right-left { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m16 3 4 4-4 4' /><path d='M20 7H4' /><path d='m8 21-4-4 4-4' /><path d='M4 17h16' /></svg>"); }
 .aandi-i--arrow-up-right { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M7 7h10v10' /> <path d='M7 17 17 7' /></svg>"); }
 .aandi-i--external-link { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 3h6v6' /> <path d='M10 14 21 3' /> <path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' /></svg>"); }
 .aandi-i--menu { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 5h16' /> <path d='M4 12h16' /> <path d='M4 19h16' /></svg>"); }
@@ -1105,5 +1123,10 @@ body {
 .aandi-i--git-branch { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15 6a9 9 0 0 0-9 9V3' /> <circle cx='18' cy='6' r='3' /> <circle cx='6' cy='18' r='3' /></svg>"); }
 .aandi-i--sparkles { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z' /> <path d='M20 2v4' /> <path d='M22 4h-4' /> <circle cx='4' cy='20' r='2' /></svg>"); }
 .aandi-i--zap { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z' /></svg>"); }
+.aandi-i--headphones { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3' /></svg>"); }
+.aandi-i--mic { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 19v3' /><path d='M19 10v2a7 7 0 0 1-14 0v-2' /><rect x='9' y='2' width='6' height='13' rx='3' /></svg>"); }
+.aandi-i--mic-off { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><line x1='2' x2='22' y1='2' y2='22' /><path d='M18.89 13.23A7.12 7.12 0 0 0 19 12v-2' /><path d='M5 10v2a7 7 0 0 0 12 5' /><path d='M15 9.34V5a3 3 0 0 0-5.68-1.33' /><path d='M9 9v3a3 3 0 0 0 5.12 2.12' /><line x1='12' x2='12' y1='19' y2='22' /></svg>"); }
+.aandi-i--phone-off { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272' /><path d='M22 2 2 22' /><path d='M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473' /></svg>"); }
 .aandi-i--smile-plus { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M22 11v1a10 10 0 1 1-9-10' /><path d='M8 14s1.5 2 4 2 4-2 4-2' /><line x1='9' x2='9.01' y1='9' y2='9' /><line x1='15' x2='15.01' y1='9' y2='9' /><path d='M16 5h6' /><path d='M19 2v6' /></svg>"); }
 .aandi-i--database { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='12' cy='5' rx='9' ry='3' /><path d='M3 5V19A9 3 0 0 0 21 19V5' /><path d='M3 12A9 3 0 0 0 21 12' /></svg>"); }
+.aandi-i--workflow { --aandi-i: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect width='8' height='8' x='3' y='3' rx='2' /><path d='M7 11v4a2 2 0 0 0 2 2h4' /><rect width='8' height='8' x='13' y='13' rx='2' /></svg>"); }

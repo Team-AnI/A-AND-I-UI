@@ -150,21 +150,42 @@ class AandiCountBadge extends StatelessComponent {
   }
 }
 
-/// A gray shimmering placeholder while content loads. [width]/[height] are CSS lengths.
+/// A gray shimmering placeholder while content loads. [width]/[height] are CSS
+/// lengths; [circle] makes it round (an avatar), [radius] sets any other corner.
+/// Put the skeletons of one loading area in an [AandiSkeletonGroup].
 class AandiSkeleton extends StatelessComponent {
-  const AandiSkeleton({this.width = '100%', this.height = '14px', this.radius, super.key});
+  const AandiSkeleton({this.width = '100%', this.height = '14px', this.radius, this.circle = false, super.key});
 
   final String width;
   final String height;
   final String? radius;
+  final bool circle;
 
   @override
   Component build(BuildContext context) => span(
-    classes: 'aandi-skeleton',
+    classes: cls(['aandi-skeleton', circle ? 'aandi-skeleton--circle' : null]),
     attributes: {
       'aria-hidden': 'true',
       'style': 'width:$width;height:$height${radius == null ? '' : ';border-radius:$radius'}',
     },
     [],
+  );
+}
+
+/// Skeletons standing in for one loading area. Screen readers hear [label]
+/// once, and the group fades in only after a short delay, so a load that
+/// finishes quickly shows nothing instead of a flash.
+class AandiSkeletonGroup extends StatelessComponent {
+  const AandiSkeletonGroup(this.children, {this.label = '불러오는 중', this.extraClasses, super.key});
+
+  final List<Component> children;
+  final String label;
+  final String? extraClasses;
+
+  @override
+  Component build(BuildContext context) => div(
+    classes: cls(['aandi-skeleton-group', extraClasses]),
+    attributes: {'role': 'status', 'aria-label': label},
+    children,
   );
 }

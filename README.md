@@ -9,7 +9,7 @@ tags, dialogs and icons as every other A&I service.
   `AandiIconButton`, `AandiIcon`, `AandiInput`, `AandiSelect`, `AandiMenu`,
   `AandiDialog`, `AandiDrawer`, `AandiTabs`, `AandiTag`, `AandiAlert`, `AandiAvatar`,
   `AandiNavItem`, `AandiEmptyState`, `AandiTable`, `AandiPagination`,
-  `AandiToaster`, `AandiSkeleton`, …).
+  `AandiToaster`, `AandiSkeleton`, `AandiResizer`, …).
 
 Apps use the components, never raw class names or colors. Then:
 
@@ -26,7 +26,7 @@ dependencies:
   aandi_ui:
     git:
       url: https://github.com/Team-AnI/A-AND-I-UI.git
-      ref: v1.2.0
+      ref: v1.3.0
 ```
 
 Pin `ref` to a release tag. To upgrade, change the tag and run `dart pub upgrade aandi_ui`.
