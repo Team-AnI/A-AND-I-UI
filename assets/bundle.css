@@ -690,6 +690,7 @@ body {
   --_size: 32px;
   position: relative;
   display: inline-grid;
+  grid-template: 100% / 100%; /* a portrait photo must not stretch the row */
   place-items: center;
   flex: none;
   width: var(--_size);

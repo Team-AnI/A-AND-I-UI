@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+
+- Fix: `AandiAvatar` with a portrait photo stays a circle. The grid row is pinned to
+  the avatar size, so the photo is cropped instead of stretching out of it (AIVE #136).
+
 ## 1.3.1
 
 - `AandiAvatarSize.xxl` (96px) and `AandiMenu.above` (menu opens upward), from AIVE huddle view.
